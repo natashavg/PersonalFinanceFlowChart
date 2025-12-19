@@ -2,20 +2,24 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <title>Next Dollar Planner</title>
+    <title>Next Dollar Planner – Guided</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style>
         :root {
-            --bg: #0f172a;
-            --card: #020617;
-            --accent: #38bdf8;
-            --accent-soft: #0ea5e9;
-            --danger: #f97316;
-            --success: #22c55e;
-            --text-main: #e5e7eb;
-            --muted: #9ca3af;
-            --border: #1e293b;
-            --radius: 10px;
+            /* Stone / greige palette inspired by your swatches */
+            --bg-top: #f5f3ee; /* light warm stone */
+            --bg-bottom: #e4e1d8;
+            --card: rgba(255, 255, 255, 0.92);
+            --card-soft: rgba(248, 246, 241, 0.95);
+            --accent: #b58b58; /* warm camel / edamame-ish */
+            --accent-soft: #d2b48c; /* lighter tan accent */
+            --accent-2: #7a705f; /* muted taupe for secondary */
+
+            --success: #4f7c5a; /* muted sage green */
+            --muted: #7b7b74; /* soft warm gray text */
+            --text: #2b2b27; /* deep warm charcoal */
+            --border: rgba(176, 172, 160, 0.7);
+            --radius: 18px;
         }
 
         * {
@@ -25,88 +29,157 @@
 
         body {
             margin: 0;
-            padding: 2rem;
-            background: radial-gradient(circle at top, #1e293b, #020617 55%);
-            color: var(--text-main);
+            padding: 1.75rem;
+            min-height: 100vh;
+            background: radial-gradient(circle at 0% 0%, rgba(213, 202, 178, 0.35), transparent 55%), radial-gradient(circle at 100% 0%, rgba(196, 188, 171, 0.35), transparent 55%), radial-gradient(circle at 0% 100%, rgba(201, 190, 167, 0.35), transparent 55%), linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+            color: var(--text);
         }
 
         h1 {
-            margin: 0 0 0.5rem;
-            font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+            margin: 0 0 0.4rem;
+            font-size: clamp(1.9rem, 2.8vw, 2.4rem);
+            letter-spacing: 0.03em;
         }
 
-        h2 {
-            margin: 0 0 0.75rem;
-            font-size: 1rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+        .muted {
             color: var(--muted);
+            font-size: 0.9rem;
         }
 
         .app {
-            max-width: 1100px;
+            max-width: 1120px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
-            gap: 1.75rem;
+            grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr);
+            gap: 1.5rem;
         }
 
         .card {
-            background: radial-gradient(circle at top left, #0b1120, var(--card));
+            background: var(--card);
+            backdrop-filter: blur(12px);
             border-radius: var(--radius);
             border: 1px solid var(--border);
-            padding: 1.25rem 1.5rem 1.5rem;
-            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.75);
+            padding: 1.2rem 1.4rem 1.4rem;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
         }
 
         .card-header {
             display: flex;
             justify-content: space-between;
-            gap: 0.75rem;
             align-items: center;
+            gap: 0.75rem;
             margin-bottom: 0.75rem;
         }
 
         .badge {
-            padding: 0.15rem 0.55rem;
+            padding: 0.15rem 0.7rem;
             border-radius: 999px;
             font-size: 0.7rem;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
-            border: 1px solid rgba(148, 163, 184, 0.35);
+            letter-spacing: 0.12em;
+            border: 1px solid rgba(176, 172, 160, 0.8);
             color: var(--muted);
+            background: rgba(252, 251, 247, 0.9);
         }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 0.85rem 1.2rem;
-            margin-top: 0.5rem;
+        .stepper {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            margin-top: 0.45rem;
         }
 
-        label {
+        .step-pill {
+            padding: 0.22rem 0.75rem;
+            border-radius: 999px;
+            border: 1px solid rgba(176, 172, 160, 0.7);
+            font-size: 0.78rem;
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: rgba(252, 251, 247, 0.95);
+        }
+
+            .step-pill.active {
+                color: var(--text);
+                border-color: rgba(181, 139, 88, 0.95);
+                background: linear-gradient(135deg, #f0ebe1, #f9f6ef);
+            }
+
+            .step-pill .dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 999px;
+                background: rgba(136, 130, 117, 0.9);
+            }
+
+            .step-pill.active .dot {
+                background: var(--accent);
+            }
+
+        h2 {
+            margin: 0 0 0.35rem;
+            font-size: 1.05rem;
+        }
+
+        .lead {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Field layout from previous answer */
+        .field {
+            margin-bottom: 0.9rem;
+        }
+
+        .field-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .field-main {
+            flex: 1 1 190px;
+            min-width: 0;
+        }
+
+        .field-help {
+            flex: 1 1 220px;
+            min-width: 0;
+            font-size: 0.78rem;
+            color: var(--muted);
+            background: var(--card-soft);
+            border-radius: 0.7rem;
+            padding: 0.45rem 0.6rem;
+            border: 1px dashed rgba(176, 172, 160, 0.7);
+        }
+
+            .field-help strong {
+                color: var(--accent-2);
+                font-weight: 600;
+            }
+
+        .field label {
             display: flex;
             flex-direction: column;
             gap: 0.25rem;
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             color: var(--muted);
         }
 
-            label span {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 0.25rem;
+            .field label span {
+                display: block;
             }
 
         input[type="number"],
-        input[type="text"],
         select {
-            border-radius: 0.55rem;
-            border: 1px solid #1e293b;
-            background: #020617;
-            padding: 0.45rem 0.6rem;
-            color: var(--text-main);
+            border-radius: 0.7rem;
+            border: 1px solid rgba(176, 172, 160, 0.9);
+            background: rgba(252, 251, 247, 0.95);
+            padding: 0.46rem 0.65rem;
+            color: var(--text);
             font-size: 0.9rem;
             outline: none;
             transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
@@ -115,595 +188,953 @@
             input[type="number"]:focus,
             select:focus {
                 border-color: var(--accent);
-                box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
-                background: #020617;
+                box-shadow: 0 0 0 1px rgba(181, 139, 88, 0.35);
+                background: #fdfbf6;
             }
 
-        .stack {
+        .actions {
             display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-            margin-top: 0.4rem;
-        }
-
-        .inline {
-            display: flex;
-            gap: 0.5rem;
+            justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.25rem;
         }
-
-            .inline small {
-                color: var(--muted);
-                font-size: 0.75rem;
-            }
-
-        .pill {
-            border-radius: 999px;
-            padding: 0.18rem 0.65rem;
-            font-size: 0.75rem;
-            background: rgba(15, 23, 42, 0.9);
-            border: 1px solid #1e293b;
-        }
-
-            .pill strong {
-                color: var(--accent);
-            }
 
         button {
             border-radius: 999px;
             border: none;
-            padding: 0.45rem 0.95rem;
+            padding: 0.5rem 1rem;
             font-size: 0.9rem;
             cursor: pointer;
-            background: radial-gradient(circle at top left, var(--accent), var(--accent-soft));
-            color: #020617;
+            background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+            color: #fdfbf6;
             font-weight: 600;
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
-            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+            box-shadow: 0 10px 26px rgba(80, 60, 35, 0.25);
             transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
         }
 
+            button.secondary {
+                background: rgba(252, 251, 247, 0.95);
+                color: var(--muted);
+                border: 1px solid rgba(176, 172, 160, 0.9);
+                box-shadow: none;
+            }
+
             button:hover {
                 transform: translateY(-1px);
-                box-shadow: 0 16px 35px rgba(56, 189, 248, 0.45);
-                filter: brightness(1.05);
+                box-shadow: 0 16px 32px rgba(80, 60, 35, 0.28);
+                filter: brightness(1.02);
             }
 
             button:active {
                 transform: translateY(1px);
-                box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+                box-shadow: 0 8px 18px rgba(80, 60, 35, 0.22);
             }
 
-            button.secondary {
-                background: transparent;
-                color: var(--muted);
-                border: 1px solid #1e293b;
-                box-shadow: none;
-            }
-
-        .result-phase {
-            font-size: 0.9rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.2rem;
+        .nav-buttons {
+            display: flex;
+            gap: 0.5rem;
         }
 
-        .result-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 0.25rem;
-        }
-
-        .result-body {
-            font-size: 0.9rem;
+        .status-line {
+            font-size: 0.8rem;
             color: var(--muted);
-            margin-bottom: 0.5rem;
         }
 
-        .result-tag {
+        .right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Next dollar hero card in stone tones */
+
+        .next-card {
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 0% 0%, rgba(222, 211, 191, 0.7), transparent 60%), linear-gradient(135deg, #f8f4ec, #ece4d6);
+            border: 1px solid rgba(181, 139, 88, 0.5);
+        }
+
+        .next-bg-orb {
+            position: absolute;
+            right: -60px;
+            top: -60px;
+            width: 200px;
+            height: 200px;
+            border-radius: 999px;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.9), transparent 65%);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .next-pill {
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
-            font-size: 0.8rem;
-            padding: 0.25rem 0.55rem;
+            padding: 0.18rem 0.7rem;
             border-radius: 999px;
-            border: 1px dashed rgba(148, 163, 184, 0.6);
-            color: var(--muted);
-        }
-
-        .dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 999px;
-            background: var(--accent);
-            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.3);
-        }
-
-        .phases {
-            margin-top: 0.6rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.35rem;
+            border: 1px solid rgba(181, 139, 88, 0.8);
             font-size: 0.75rem;
+            color: var(--accent-2);
+            background: rgba(252, 251, 247, 0.95);
         }
 
-        .phase-chip {
-            padding: 0.18rem 0.6rem;
+        .next-main {
+            margin-top: 0.7rem;
+        }
+
+        .next-headline {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            letter-spacing: 0.03em;
+        }
+
+        .next-body {
+            font-size: 0.9rem;
+            color: #4b4a44;
+            margin-bottom: 0.45rem;
+        }
+
+        .next-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.22rem 0.75rem;
             border-radius: 999px;
-            border: 1px solid #1f2937;
-            color: var(--muted);
-            background: rgba(15, 23, 42, 0.95);
+            font-size: 0.8rem;
+            border: 1px dashed rgba(176, 172, 160, 0.9);
+            color: #5c5a53;
+            background: rgba(252, 251, 247, 0.96);
+        }
+
+        /* Stars cards */
+
+        .stars-summary {
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+        }
+
+            .stars-summary strong {
+                color: var(--accent-2);
+            }
+
+        .star-row {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.3rem;
+            font-size: 0.85rem;
+        }
+
+        .star-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            border: 1px solid rgba(176, 172, 160, 0.9);
             display: flex;
             align-items: center;
-            gap: 0.3rem;
+            justify-content: center;
+            font-size: 0.9rem;
+            background: rgba(252, 251, 247, 0.98);
         }
 
-            .phase-chip.active {
-                border-color: var(--accent);
-                background: rgba(8, 47, 73, 0.9);
-                color: var(--text-main);
+            .star-icon.filled {
+                background: radial-gradient(circle at top, #f2d28b, #e0b865);
+                color: #5c4925;
+                border-color: rgba(224, 184, 101, 0.95);
+                box-shadow: 0 0 0 3px rgba(224, 184, 101, 0.35);
             }
 
-            .phase-chip span {
-                width: 6px;
-                height: 6px;
-                border-radius: 999px;
-                background: #4b5563;
-            }
+        .star-title {
+            font-weight: 600;
+            font-size: 0.86rem;
+        }
 
-            .phase-chip.active span {
-                background: var(--accent);
-            }
-
-        .muted {
+        .star-body {
+            font-size: 0.78rem;
             color: var(--muted);
-            font-size: 0.8rem;
         }
 
-        .danger {
-            color: var(--danger);
-        }
-
-        .success {
-            color: var(--success);
+        .star-card {
+            border-radius: 14px;
+            border: 1px solid rgba(209, 205, 192, 0.95);
+            background: var(--card-soft);
+            padding: 0.55rem 0.7rem;
+            margin-bottom: 0.45rem;
         }
 
         @media (max-width: 900px) {
             body {
-                padding: 1.25rem;
+                padding: 1.2rem;
             }
 
             .app {
                 grid-template-columns: minmax(0, 1fr);
             }
+
+            .right-col {
+                order: -1;
+            }
         }
     </style>
+
 </head>
 <body>
-    <header style="max-width:1100px;margin:0 auto 1.5rem;">
+    <header style="max-width:1100px;margin:0 auto 1.2rem;">
         <h1>Next Dollar Planner</h1>
         <p class="muted">
-            Enter your current numbers. Your next available dollar will be routed to the highest‑priority box of the Personal Income Spending Flowchart.
+            Learn the core money steps one at a time. Fill in a few numbers per step, earn star stickers for milestones, and see where your next dollar goes.
         </p>
     </header>
 
     <main class="app">
-        <!-- LEFT: INPUTS -->
-        <section class="card" aria-label="Inputs">
+        <!-- LEFT: guided steps -->
+        <section class="card" aria-label="Guided steps">
             <div class="card-header">
                 <div>
-                    <h2>Snapshot</h2>
+                    <div class="badge">Guided flowchart</div>
+                    <div class="stepper" id="stepper"></div>
                 </div>
-                <div class="inline">
-                    <span class="badge">US flowchart</span>
-                    <button id="recalcBtn" type="button">
-                        <span>Recalculate next dollar</span>
-                        <span>→</span>
-                    </button>
-                </div>
+                <button id="recalcBtn" type="button">
+                    <span>Update recommendation</span>
+                    <span>→</span>
+                </button>
             </div>
 
-            <div class="stack">
-                <div class="grid">
-                    <label>
-                        <span>Monthly take‑home income</span>
-                        <input id="income" type="number" min="0" step="100" placeholder="e.g. 5000" />
-                    </label>
-                    <label>
-                        <span>Monthly essential expenses</span>
-                        <input id="essentials" type="number" min="0" step="100" placeholder="e.g. 3200" />
-                    </label>
-                    <label>
-                        <span>Starter emergency fund target</span>
-                        <input id="efSmallTarget" type="number" min="0" step="100" placeholder="e.g. 1000" />
-                    </label>
-                    <label>
-                        <span>Current emergency fund</span>
-                        <input id="efBalance" type="number" min="0" step="100" placeholder="e.g. 600" />
-                    </label>
-                </div>
+            <div id="stepContent"></div>
 
-                <h2>Debt</h2>
-                <div class="grid">
-                    <label>
-                        <span>High‑interest debt total (≥10%)</span>
-                        <input id="highDebt" type="number" min="0" step="100" placeholder="e.g. 4500" />
-                    </label>
-                    <label>
-                        <span>Moderate‑interest debt total (&gt;4–5%)</span>
-                        <input id="modDebt" type="number" min="0" step="100" placeholder="e.g. 8000" />
-                    </label>
-                    <label>
-                        <span>Are all minimums current?</span>
-                        <select id="minCurrent">
-                            <option value="yes" selected>Yes</option>
-                            <option value="no">No</option>
-                        </select>
-                    </label>
+            <div class="actions">
+                <div class="status-line" id="statusLine">
+                    Step 1 of 4 • Start with your basics.
                 </div>
-
-                <h2>Retirement & health</h2>
-                <div class="grid">
-                    <label>
-                        <span>Current retirement savings rate (% of gross)</span>
-                        <input id="retRate" type="number" min="0" max="100" step="1" placeholder="e.g. 8" />
-                    </label>
-                    <label>
-                        <span>Employer plan with match?</span>
-                        <select id="hasMatch">
-                            <option value="yes" selected>Yes</option>
-                            <option value="no">No</option>
-                        </select>
-                    </label>
-                    <label>
-                        <span>Are you getting full match?</span>
-                        <select id="fullMatch">
-                            <option value="no" selected>No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </label>
-                    <label>
-                        <span>Eligible for HSA?</span>
-                        <select id="hsaEligible">
-                            <option value="no" selected>No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </label>
-                    <label>
-                        <span>HSA space remaining this year</span>
-                        <input id="hsaRemaining" type="number" min="0" step="100" placeholder="e.g. 2500" />
-                    </label>
+                <div class="nav-buttons">
+                    <button class="secondary" id="prevBtn" type="button">Back</button>
+                    <button id="nextBtn" type="button">Next step</button>
                 </div>
+            </div>
+        </section>
 
-                <h2>Goals</h2>
-                <div class="grid">
-                    <label>
-                        <span>Near‑term required expense?</span>
-                        <select id="hasRequired">
-                            <option value="no" selected>No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </label>
-                    <label>
-                        <span>Want to help with kids' college?</span>
-                        <select id="kidsCollege">
-                            <option value="no" selected>No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </label>
-                    <label>
-                        <span>Retire earlier than 65?</span>
-                        <select id="retireEarly">
-                            <option value="no" selected>No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </label>
-                </div>
-
-                <div class="inline" style="justify-content:space-between;margin-top:0.35rem;">
-                    <div class="muted">
-                        Defaults are intentionally simple. You can extend this form with more detailed fields later.
+        <!-- RIGHT: next dollar card + stars card -->
+        <div class="right-col">
+            <!-- Next dollar target card -->
+            <section class="card next-card" aria-label="Next dollar target">
+                <div class="next-bg-orb"></div>
+                <div class="card-header" style="margin-bottom:0.4rem;">
+                    <div class="next-pill">
+                        <span>🎯</span>
+                        <span>Next dollar target</span>
                     </div>
-                    <button id="resetBtn" type="button" class="secondary">Reset</button>
                 </div>
-            </div>
-        </section>
-
-        <!-- RIGHT: RESULT -->
-        <section class="card" aria-label="Next dollar result">
-            <div class="card-header">
-                <div>
-                    <h2>Next dollar</h2>
-                    <p class="muted" id="summaryLine">
-                        Fill in your snapshot and click “Recalculate next dollar”.
-                    </p>
+                <div id="nextDollarBlock" class="next-main">
+                    <div class="next-headline">No recommendation yet</div>
+                    <div class="next-body">
+                        Fill in at least the first step and click “Update recommendation” to see where your next dollar belongs right now.
+                    </div>
+                    <div class="next-tag">
+                        <span>Tip:</span>
+                        <span>Start with your income and essential bills.</span>
+                    </div>
                 </div>
-            </div>
+            </section>
 
-            <div id="result">
-                <div class="result-phase">Waiting for input</div>
-                <div class="result-title">No recommendation yet</div>
-                <div class="result-body">
-                    Once you enter your information, this panel will highlight which box of the flowchart is active and where your next dollar should go.
+            <!-- Stars & lessons card -->
+            <section class="card" aria-label="Progress and learning">
+                <div class="card-header">
+                    <div>
+                        <h2>Your stars & lessons</h2>
+                        <p class="muted">
+                            Each star is a major box from the Personal Income Spending Flowchart, with a quick explanation of why it matters.
+                        </p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="phases" id="phasesBar"></div>
-        </section>
+                <div id="starsSummary" class="stars-summary"></div>
+                <div id="starsList"></div>
+            </section>
+        </div>
     </main>
 
     <script>
-    const phases = [
-      { key: "budget", label: "Budget & essentials" },
-      { key: "starterEf", label: "Starter emergency fund" },
-      { key: "minimums", label: "Debt minimums" },
-      { key: "match", label: "Employer match" },
-      { key: "highDebt", label: "High‑interest debt" },
-      { key: "fullEf", label: "3–6 month EF" },
-      { key: "modDebt", label: "Moderate‑interest debt" },
-      { key: "required", label: "Required near‑term expense" },
-      { key: "baselineRet", label: "15% retirement" },
-      { key: "hsa", label: "HSA" },
-      { key: "college", label: "College savings" },
-      { key: "earlyRetire", label: "Early‑retirement investing" },
-      { key: "flex", label: "Flexible / extra investing" }
-    ];
+        // Steps definition, star definitions, and the rest of the JS
+        // are identical to the previous version except for renderNextDollar.
 
-    const phasesBar = document.getElementById("phasesBar");
-    phases.forEach(p => {
-      const chip = document.createElement("div");
-      chip.className = "phase-chip";
-      chip.dataset.phase = p.key;
-      chip.innerHTML = `<span></span>${p.label}`;
-      phasesBar.appendChild(chip);
-    });
+        const steps = [
+            {
+                id: "basics",
+                title: "Budget & essentials",
+                description:
+                    "These numbers tell you how much room you have between what comes in and what must go out each month.",
+                render() {
+                    return `
+              <h2>${this.title}</h2>
+              <p class="lead">${this.description}</p>
 
-    const inputs = {
-      income: document.getElementById("income"),
-      essentials: document.getElementById("essentials"),
-      efSmallTarget: document.getElementById("efSmallTarget"),
-      efBalance: document.getElementById("efBalance"),
-      highDebt: document.getElementById("highDebt"),
-      modDebt: document.getElementById("modDebt"),
-      minCurrent: document.getElementById("minCurrent"),
-      retRate: document.getElementById("retRate"),
-      hasMatch: document.getElementById("hasMatch"),
-      fullMatch: document.getElementById("fullMatch"),
-      hsaEligible: document.getElementById("hsaEligible"),
-      hsaRemaining: document.getElementById("hsaRemaining"),
-      hasRequired: document.getElementById("hasRequired"),
-      kidsCollege: document.getElementById("kidsCollege"),
-      retireEarly: document.getElementById("retireEarly")
-    };
+              <div class="field">
+                <div class="field-row">
+                  <div class="field-main">
+                    <label>
+                      <span>Monthly take‑home income</span>
+                      <input id="income" type="number" min="0" step="100" placeholder="e.g. 5000" />
+                    </label>
+                  </div>
+                  <div class="field-help">
+                    <strong>Why this matters:</strong> This is your starting pool for all spending, saving, and debt payoff.
+                    <br/><strong>Preferred:</strong> Know a realistic average over the last few months so your plan matches reality. [web:156][web:161]
+                  </div>
+                </div>
+              </div>
 
-    const resultEl = document.getElementById("result");
-    const summaryLine = document.getElementById("summaryLine");
+              <div class="field">
+                <div class="field-row">
+                  <div class="field-main">
+                    <label>
+                      <span>Essential expenses per month</span>
+                      <input id="essentials" type="number" min="0" step="100" placeholder="e.g. 3200" />
+                    </label>
+                  </div>
+                  <div class="field-help">
+                    <strong>Why this matters:</strong> Essentials (rent, food, utilities, insurance, transport to work) define how much you must cover before goals. [web:156][web:161]
+                    <br/><strong>Preferred:</strong> Essentials comfortably below income so there is consistent room for saving and debt payoff.
+                  </div>
+                </div>
+              </div>
 
-    function parseNum(input) {
-      const v = parseFloat(input.value);
-      return Number.isFinite(v) ? v : 0;
-    }
+              <div class="field">
+                <div class="field-row">
+                  <div class="field-main">
+                    <label>
+                      <span>Starter emergency fund target</span>
+                      <input id="efSmallTarget" type="number" min="0" step="100" placeholder="e.g. 1000" />
+                    </label>
+                  </div>
+                  <div class="field-help">
+                    <strong>Why this matters:</strong> A starter fund keeps small surprises off your credit card while you are still fixing bigger issues. [web:165]
+                    <br/><strong>Preferred:</strong> Often \$500–\$2,000 or about one month of essentials, depending on how volatile your life and income are. [web:151][web:154]
+                  </div>
+                </div>
+              </div>
 
-    function getState() {
-      return {
-        income: parseNum(inputs.income),
-        essentials: parseNum(inputs.essentials),
-        efSmallTarget: parseNum(inputs.efSmallTarget),
-        efBalance: parseNum(inputs.efBalance),
-        highDebt: parseNum(inputs.highDebt),
-        modDebt: parseNum(inputs.modDebt),
-        minCurrent: inputs.minCurrent.value === "yes",
-        retRate: parseNum(inputs.retRate),
-        hasMatch: inputs.hasMatch.value === "yes",
-        fullMatch: inputs.fullMatch.value === "yes",
-        hsaEligible: inputs.hsaEligible.value === "yes",
-        hsaRemaining: parseNum(inputs.hsaRemaining),
-        hasRequired: inputs.hasRequired.value === "yes",
-        kidsCollege: inputs.kidsCollege.value === "yes",
-        retireEarly: inputs.retireEarly.value === "yes"
-      };
-    }
+              <div class="field">
+                <div class="field-row">
+                  <div class="field-main">
+                    <label>
+                      <span>Current emergency fund balance</span>
+                      <input id="efBalance" type="number" min="0" step="100" placeholder="e.g. 600" />
+                    </label>
+                  </div>
+                  <div class="field-help">
+                    <strong>Why this matters:</strong> This tells you whether the next dollar should go to building safety or to other goals.
+                    <br/><strong>Preferred:</strong> Long term, aim for 3–6 months of essential expenses in easily accessible cash. [web:151][web:152][web:160]
+                  </div>
+                </div>
+              </div>
+            `;
+                }
+            },
+            {
+                id: "debt",
+                title: "Debt & safety buffer",
+                description:
+                    "Now check your debt picture so the planner can prioritize what to pay off first.",
+                render() {
+                    return `
+              <h2>${this.title}</h2>
+              <p class="lead">${this.description}</p>
 
-    function computeNextDollar(state) {
-      if (!state.income || !state.essentials) {
-        return {
-          phase: "budget",
-          title: "Build or refine your budget",
-          body: "Estimate your monthly take‑home income and essential expenses so you know how much is truly available to allocate.",
-          tag: "Phase 0 – Budget & reduce expenses."
-        };
-      }
+              <div class="field">
+                <div class="field-row">
+                  <div class="field-main">
+                    <label>
+                      <span>High‑interest debt total (≥10%)</span>
+                      <input id="highDebt" type="number" min="0" step="100" placeholder="e.g. 4500" />
+                    </label>
+                  </div>
+                  <div class="field-help">
+                    <strong>Why this matters:</strong> High‑interest balances grow quickly and usually beat expected investment returns. [web:159][web:164]
+                    <br/><strong>Preferred:</strong> As low as possible; the planner will focus extra dollars here until this reaches \$0.
+                  </div>
+                </div>
+              </div>
 
-      if (state.essentials > state.income) {
-        return {
-          phase: "budget",
-          title: "Fix negative cash flow",
-          body: "Your essential expenses exceed your income. Use your next dollar to reduce expenses or increase income until essentials fit within take‑home pay.",
-          tag: "Cut fixed costs or boost income before saving."
-        };
-      }
+              <div class="field">
+                <div class="field-row">
+                  <div class="field-main">
+                    <label>
+                      <span>Moderate‑interest debt total (&gt;4–5%, non‑mortgage)</span>
+                      <input id="modDebt" type="number" min="0" step="100" placeholder="e.g. 8000" />
+                    </label>
+                  </div>
+                  <div class="field-help">
+                    <strong>Why this matters:</strong> These debts still drag on your cash flow and can be prioritized after high‑interest balances. [web:164]
+                    <br/><strong>Preferred:</strong> Paid down steadily once emergency savings and high‑interest debt are in good shape.
+                  </div>
+                </div>
+              </div>
 
-      if (state.efBalance < state.efSmallTarget) {
-        const remaining = Math.max(state.efSmallTarget - state.efBalance, 0);
-        return {
-          phase: "starterEf",
-          title: "Starter emergency fund",
-          body: `Route your next dollar into a simple savings account until your starter emergency fund is fully funded.`,
-          tag: `Remaining to starter target: $${remaining.toLocaleString()}`
-        };
-      }
+              <div class="field">
+                <div class="field-row">
+                  <div class="field-main">
+                    <label>
+                      <span>Are all minimum payments current?</span>
+                      <select id="minCurrent">
+                        <option value="yes" selected>Yes</option>
+                        <option value="no">No</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="field-help">
+                    <strong>Why this matters:</strong> Missed minimums trigger fees, credit damage, and collections, which can undo other progress. [web:164]
+                    <br/><strong>Preferred:</strong> “Yes” every month. The planner will send your next dollars here if you ever fall behind.
+                  </div>
+                </div>
+              </div>
+            `;
+                }
+            },
+            {
+                id: "retirement",
+                title: "Retirement & health",
+                description:
+                    "These answers help decide whether your next dollar belongs in retirement accounts, HSAs, or somewhere else.",
+                render() {
+                    return `
+              <h2>${this.title}</h2>
+              <p class="lead">${this.description}</p>
 
-      if (!state.minCurrent) {
-        return {
-          phase: "minimums",
-          title: "Bring all debt minimums current",
-          body: "Use your next dollar to catch up on any missed minimum payments to avoid fees, collection activity, and credit damage.",
-          tag: "Stay current on all loans and credit cards."
-        };
-      }
+              <div class="field">
+                <div class="field-row">
+                  <div class="field-main">
+                    <label>
+                      <span>Employer plan with match?</span>
+                      <select id="hasMatch">
+                        <option value="yes" selected>Yes</option>
+                        <option value="no">No</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="field-help">
+                    <strong>Why this matters:</strong> A match is effectively guaranteed extra money toward retirement contributions. [web:158][web:168]
+                    <br/><strong>Preferred:</strong> If the answer is “Yes”, your next dollars usually go here until you get the full match.
+                  </div>
+                </div>
+              </div>
 
-      if (state.hasMatch && !state.fullMatch) {
-        return {
-          phase: "match",
-          title: "Claim your full employer match",
-          body: "Increase workplace retirement contributions until you receive the full employer match. This is typically a 100%–plus risk‑free return on those dollars.",
-          tag: "Direct your next dollar into 401(k)/403(b)/TSP up to the match."
-        };
-      }
+              <div class="field">
+                <div class="field-row">
+                  <div class="field-main">
+                    <label>
+                      <span>Are you getting the full match?</span>
+                      <select id="fullMatch">
+                        <option value="no" selected>No</option>
+                        <option value="yes">Yes</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="field-help">
+                    <strong>Why this matters:</strong> Getting less than the full match is like leaving part of your pay on the table. [web:163][web:168]
+                    <br/><strong>Preferred:</strong> “Yes” as soon as essentials and a small emergency fund are covered.
+                  </div>
+                </div>
+              </div>
 
-      if (state.highDebt > 0) {
-        return {
-          phase: "highDebt",
-          title: "Attack high‑interest debt",
-          body: "Apply your next dollar as extra payment toward your highest‑interest debt until all high‑interest balances are gone.",
-          tag: "Use avalanche or snowball according to preference."
-        };
-      }
+              <div class="field">
+                <div class="field-row">
+                  <div class="field-main">
+                    <label>
+                      <span>Total retirement savings rate (% of gross, incl. match)</span>
+                      <input id="retRate" type="number" min="0" max="100" step="1" placeholder="e.g. 8" />
+                    </label>
+                  </div>
+                  <div class="field-help">
+                    <strong>Why this matters:</strong> This is the main dial that determines whether you will be ready to stop working on time. [web:157][web:162]
+                    <br/><strong>Preferred:</strong> Around 15% of gross income over a full career, including employer match; more if starting later. [web:162][web:167]
+                  </div>
+                </div>
+              </div>
 
-      const fullEfTarget = state.essentials * 4; // simple 4‑month default
-      if (state.efBalance < fullEfTarget) {
-        const remaining = Math.max(fullEfTarget - state.efBalance, 0);
-        return {
-          phase: "fullEf",
-          title: "Build a 3–6 month emergency fund",
-          body: "Grow your emergency fund so you can cover several months of essential expenses without new debt if something goes wrong.",
-          tag: `Approx. target: $${fullEfTarget.toLocaleString()} (remaining $${remaining.toLocaleString()}).`
-        };
-      }
+              <div class="field">
+                <div class="field-row">
+                  <div class="field-main">
+                    <label>
+                      <span>Eligible for a Health Savings Account (HSA)?</span>
+                      <select id="hsaEligible">
+                        <option value="no" selected>No</option>
+                        <option value="yes">Yes</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="field-help">
+                    <strong>Why this matters:</strong> HSAs can offer strong tax benefits for medical costs and retirement‑age health spending. [web:165]
+                    <br/><strong>Preferred:</strong> If “Yes”, eventually contribute up to the annual limit once higher‑priority boxes are checked.
+                  </div>
+                </div>
+              </div>
 
-      if (state.modDebt > 0) {
-        return {
-          phase: "modDebt",
-          title: "Pay down moderate‑interest debt",
-          body: "With your cash buffer in place, focus your next dollar on remaining non‑mortgage debts with moderate interest rates.",
-          tag: "Target APRs above ~4–5%, excluding mortgages."
-        };
-      }
+              <div class="field">
+                <div class="field-row">
+                  <div class="field-main">
+                    <label>
+                      <span>HSA contribution room left this year</span>
+                      <input id="hsaRemaining" type="number" min="0" step="100" placeholder="e.g. 2500" />
+                    </label>
+                  </div>
+                  <div class="field-help">
+                    <strong>Why this matters:</strong> This shows how much tax‑advantaged space you still have for HSA savings. [web:165]
+                    <br/><strong>Preferred:</strong> Eventually bring this close to \$0 by the end of each year if health and budget allow.
+                  </div>
+                </div>
+              </div>
+            `;
+                }
+            },
+            {
+                id: "goals",
+                title: "Future goals",
+                description:
+                    "These answers help the planner choose between near‑term needs, college support, and early‑retirement investing.",
+                render() {
+                    return `
+              <h2>${this.title}</h2>
+              <p class="lead">${this.description}</p>
 
-      if (state.hasRequired) {
-        return {
-          phase: "required",
-          title: "Save for required near‑term expenses",
-          body: "Set aside your next dollar in a safe savings bucket for unavoidable upcoming costs like a car to get to work or certification fees.",
-          tag: "Use high‑yield savings or short‑term CDs."
-        };
-      }
+              <div class="field">
+                <div class="field-row">
+                  <div class="field-main">
+                    <label>
+                      <span>Required big expense in next 1–3 years?</span>
+                      <select id="hasRequired">
+                        <option value="no" selected>No</option>
+                        <option value="yes">Yes</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="field-help">
+                    <strong>Why this matters:</strong> Some expenses (car to get to work, professional license renewal) are not optional and deserve their own savings bucket.
+                    <br/><strong>Preferred:</strong> If “Yes”, the planner will send dollars to safe savings before long‑term investing for that goal.
+                  </div>
+                </div>
+              </div>
 
-      if (state.retRate < 15) {
-        return {
-          phase: "baselineRet",
-          title: "Increase retirement savings toward 15%",
-          body: "Direct your next dollar to retirement accounts until your total savings rate (including match) is at least 15% of gross income.",
-          tag: `Current rate: ${state.retRate || 0}% • Goal: ≥15%.`
-        };
-      }
+              <div class="field">
+                <div class="field-row">
+                  <div class="field-main">
+                    <label>
+                      <span>Want to help pay for kids' college?</span>
+                      <select id="kidsCollege">
+                        <option value="no" selected>No</option>
+                        <option value="yes">Yes</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="field-help">
+                    <strong>Why this matters:</strong> College saving is optional but important for many families, and tax‑favored accounts often exist for it.
+                    <br/><strong>Preferred:</strong> Decide a realistic level of help (for example, a portion of in‑state tuition) so you know what to save toward.
+                  </div>
+                </div>
+              </div>
 
-      if (state.hsaEligible && state.hsaRemaining > 0) {
-        return {
-          phase: "hsa",
-          title: "Max your HSA",
-          body: "If you have an HSA‑eligible health plan, your next dollar belongs in the HSA until you hit the annual contribution limit.",
-          tag: `Estimated remaining HSA room: $${state.hsaRemaining.toLocaleString()}.`
-        };
-      }
+              <div class="field">
+                <div class="field-row">
+                  <div class="field-main">
+                    <label>
+                      <span>Hoping to retire earlier than ~65?</span>
+                      <select id="retireEarly">
+                        <option value="no" selected>No</option>
+                        <option value="yes">Yes</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="field-help">
+                    <strong>Why this matters:</strong> Wanting earlier freedom usually means saving more and using both tax‑advantaged and taxable accounts.
+                    <br/><strong>Preferred:</strong> If “Yes”, aim to get the basics (debt, full emergency fund, 15% retirement) done, then direct extra dollars to long‑term investing.
+                  </div>
+                </div>
+              </div>
+            `;
+                }
+            }
+        ];
 
-      if (state.kidsCollege) {
-        return {
-          phase: "college",
-          title: "Fund college goals",
-          body: "Channel your next dollar into a 529 or other college account according to how much of your children’s education you plan to cover.",
-          tag: "Prioritize tax‑advantaged education accounts when available."
-        };
-      }
+        const starDefs = [
+            {
+                id: "essentialsCovered", title: "Essentials covered", why: [
+                    "Your rent, food, utilities, insurance, and income‑earning costs fit inside your take‑home pay.",
+                    "This keeps you out of crisis mode so other decisions can work."
+                ]
+            },
+            {
+                id: "starterEf", title: "Starter emergency fund", why: [
+                    "You have a small cash cushion for surprise bills instead of using credit cards.",
+                    "That makes it less likely a flat tire becomes new debt."
+                ]
+            },
+            {
+                id: "minimumsCurrent", title: "Debt minimums current", why: [
+                    "All loans are at least paid on time, avoiding late fees and credit damage.",
+                    "Staying current buys you breathing room to plan the next moves."
+                ]
+            },
+            {
+                id: "noHighInterest", title: "High‑interest debt cleared", why: [
+                    "You’re no longer paying double‑digit interest that compounds against you.",
+                    "Future dollars can go toward building wealth instead of fighting debt."
+                ]
+            },
+            {
+                id: "fullEf", title: "3–6 month emergency fund", why: [
+                    "You could cover several months of essential bills without new debt.",
+                    "Job loss or medical surprises become setbacks, not catastrophes."
+                ]
+            },
+            {
+                id: "matchCaptured", title: "Full employer match", why: [
+                    "You capture free retirement money from your employer with every paycheck.",
+                    "This is one of the highest‑return, lowest‑risk moves available."
+                ]
+            },
+            {
+                id: "retirement15", title: "15% retirement savings", why: [
+                    "You’re saving roughly enough for a typical on‑time retirement in many frameworks.",
+                    "Time and compounding can now work strongly in your favor."
+                ]
+            },
+            {
+                id: "hsaProgress", title: "Using an HSA wisely", why: [
+                    "Health Savings Accounts often get strong tax advantages for medical costs.",
+                    "They can double as long‑term retirement health funding."
+                ]
+            },
+            {
+                id: "collegePlan", title: "College plan started", why: [
+                    "You’ve decided how much you want to help with education and are saving toward it.",
+                    "Being intentional reduces guilt and last‑minute scrambling later."
+                ]
+            },
+            {
+                id: "earlyRetireTrack", title: "Early‑retirement track", why: [
+                    "You’re investing extra beyond the basics to make work optional sooner.",
+                    "This gives you more flexibility to change careers or slow down later."
+                ]
+            }
+        ];
 
-      if (state.retireEarly) {
-        return {
-          phase: "earlyRetire",
-          title: "Invest for early retirement",
-          body: "Use your next dollar for extra long‑term investing beyond baseline retirement needs to accelerate work‑optional timelines.",
-          tag: "Think additional Roth contributions or taxable index funds."
-        };
-      }
+        const stepperEl = document.getElementById("stepper");
+        const stepContentEl = document.getElementById("stepContent");
+        const statusLineEl = document.getElementById("statusLine");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const recalcBtn = document.getElementById("recalcBtn");
+        const starsSummaryEl = document.getElementById("starsSummary");
+        const starsListEl = document.getElementById("starsList");
+        const nextDollarBlockEl = document.getElementById("nextDollarBlock");
 
-      return {
-        phase: "flex",
-        title: "Flexible: extra investing or lifestyle",
-        body: "You have covered the core flowchart priorities. Your next dollar can reasonably go to additional investing, upgrading your lifestyle, or other personal goals.",
-        tag: "There is no single right answer at this stage."
-      };
-    }
+        let currentStepIndex = 0;
 
-    function renderResult(result) {
-      resultEl.innerHTML = `
-        <div class="result-phase">${phases.find(p => p.key === result.phase)?.label || ""}</div>
-        <div class="result-title">${result.title}</div>
-        <div class="result-body">${result.body}</div>
-        <div class="result-tag">
-          <span class="dot"></span>
-          <span>${result.tag}</span>
-        </div>
-      `;
-
-      summaryLine.textContent = "Your next dollar has been allocated according to the flowchart priority order.";
-
-      document.querySelectorAll(".phase-chip").forEach(chip => {
-        chip.classList.toggle("active", chip.dataset.phase === result.phase);
-      });
-    }
-
-    function recalc() {
-      const state = getState();
-      const result = computeNextDollar(state);
-      renderResult(result);
-      localStorage.setItem("nextDollarState", JSON.stringify(state));
-    }
-
-    function reset() {
-      Object.values(inputs).forEach(el => {
-        if (el.tagName === "SELECT") {
-          el.selectedIndex = 0;
-        } else {
-          el.value = "";
+        function parseNum(id) {
+            const el = document.getElementById(id);
+            if (!el) return 0;
+            const v = parseFloat(el.value);
+            return Number.isFinite(v) ? v : 0;
         }
-      });
-      localStorage.removeItem("nextDollarState");
-      resultEl.innerHTML = `
-        <div class="result-phase">Waiting for input</div>
-        <div class="result-title">No recommendation yet</div>
-        <div class="result-body">
-          Once you enter your information, this panel will highlight which box of the flowchart is active and where your next dollar should go.
-        </div>
-      `;
-      summaryLine.textContent = "Fill in your snapshot and click “Recalculate next dollar”.";
-      document.querySelectorAll(".phase-chip").forEach(chip => chip.classList.remove("active"));
-    }
 
-    document.getElementById("recalcBtn").addEventListener("click", recalc);
-    document.getElementById("resetBtn").addEventListener("click", reset);
+        function getToggle(id) {
+            const el = document.getElementById(id);
+            if (!el) return false;
+            return el.value === "yes";
+        }
 
-    // Restore from localStorage if present
-    const saved = localStorage.getItem("nextDollarState");
-    if (saved) {
-      try {
-        const state = JSON.parse(saved);
-        Object.entries(state).forEach(([k, v]) => {
-          const el = inputs[k];
-          if (!el) return;
-          if (el.tagName === "SELECT") {
-            el.value = v ? "yes" : "no";
-          } else {
-            el.value = v;
-          }
+        function getState() {
+            return {
+                income: parseNum("income"),
+                essentials: parseNum("essentials"),
+                efSmallTarget: parseNum("efSmallTarget"),
+                efBalance: parseNum("efBalance"),
+                highDebt: parseNum("highDebt"),
+                modDebt: parseNum("modDebt"),
+                minCurrent: getToggle("minCurrent"),
+                hasMatch: getToggle("hasMatch"),
+                fullMatch: getToggle("fullMatch"),
+                retRate: parseNum("retRate"),
+                hsaEligible: getToggle("hsaEligible"),
+                hsaRemaining: parseNum("hsaRemaining"),
+                hasRequired: getToggle("hasRequired"),
+                kidsCollege: getToggle("kidsCollege"),
+                retireEarly: getToggle("retireEarly")
+            };
+        }
+
+        function renderStepper() {
+            stepperEl.innerHTML = "";
+            steps.forEach((s, idx) => {
+                const pill = document.createElement("div");
+                pill.className = "step-pill" + (idx === currentStepIndex ? " active" : "");
+                pill.innerHTML = `<span class="dot"></span>${idx + 1}. ${s.title}`;
+                stepperEl.appendChild(pill);
+            });
+        }
+
+        function renderStep() {
+            stepContentEl.innerHTML = steps[currentStepIndex].render();
+            renderStepper();
+            statusLineEl.textContent = `Step ${currentStepIndex + 1} of ${steps.length} • ${steps[currentStepIndex].title}.`;
+            prevBtn.disabled = currentStepIndex === 0;
+            nextBtn.textContent = currentStepIndex === steps.length - 1 ? "Finish tour" : "Next step";
+        }
+
+        function computeStars(state) {
+            const fullEfTarget = state.essentials > 0 ? state.essentials * 4 : 0;
+            const stars = new Set();
+
+            if (state.income > 0 && state.essentials > 0 && state.essentials <= state.income) {
+                stars.add("essentialsCovered");
+            }
+            if (state.efSmallTarget > 0 && state.efBalance >= state.efSmallTarget) {
+                stars.add("starterEf");
+            }
+            if (state.minCurrent) {
+                stars.add("minimumsCurrent");
+            }
+            if (state.highDebt === 0) {
+                stars.add("noHighInterest");
+            }
+            if (fullEfTarget > 0 && state.efBalance >= fullEfTarget) {
+                stars.add("fullEf");
+            }
+            if (state.hasMatch && state.fullMatch) {
+                stars.add("matchCaptured");
+            }
+            if (state.retRate >= 15) {
+                stars.add("retirement15");
+            }
+            if (state.hsaEligible && state.hsaRemaining <= 0) {
+                stars.add("hsaProgress");
+            }
+            if (state.kidsCollege) {
+                stars.add("collegePlan");
+            }
+            if (state.retireEarly && state.retRate >= 15) {
+                stars.add("earlyRetireTrack");
+            }
+
+            return { stars, fullEfTarget };
+        }
+
+        function computeNextDollar(state, fullEfTarget) {
+            if (!state.income || !state.essentials) {
+                return {
+                    title: "Start with your basics",
+                    body: "Enter your income and essential expenses so the planner can see how much is available for goals.",
+                    tag: "Complete Step 1 to unlock a concrete recommendation."
+                };
+            }
+
+            if (state.essentials > state.income) {
+                return {
+                    title: "Fix negative cash flow",
+                    body: "Your essential bills are higher than your income. Focus your next dollar on lowering fixed costs or boosting income until essentials fit.",
+                    tag: "The flowchart starts with basics because nothing else sticks without this."
+                };
+            }
+
+            if (state.efBalance < state.efSmallTarget) {
+                return {
+                    title: "Build a starter emergency buffer",
+                    body: "Direct your next dollar into a simple savings account until your starter emergency fund is ready.",
+                    tag: "This keeps small emergencies from becoming new debt."
+                };
+            }
+
+            if (!state.minCurrent) {
+                return {
+                    title: "Catch up minimum payments",
+                    body: "Your next dollar should bring any late debt payments current to avoid fees and credit damage.",
+                    tag: "Stability first; optimization later."
+                };
+            }
+
+            if (state.hasMatch && !state.fullMatch) {
+                return {
+                    title: "Capture your full employer match",
+                    body: "Increase workplace retirement contributions until you receive the full match.",
+                    tag: "Skipping the match is like leaving guaranteed free money on the table."
+                };
+            }
+
+            if (state.highDebt > 0) {
+                return {
+                    title: "Attack high‑interest debt",
+                    body: "Apply extra dollars toward the highest‑interest balances until they are gone.",
+                    tag: "These debts usually cost more than typical long‑term investment returns."
+                };
+            }
+
+            if (state.efBalance < fullEfTarget) {
+                return {
+                    title: "Grow to a 3–6 month emergency fund",
+                    body: "Continue stacking cash until you could cover several months of essentials without new debt.",
+                    tag: "This protects you from job loss and big bills."
+                };
+            }
+
+            if (state.modDebt > 0) {
+                return {
+                    title: "Pay down remaining medium‑interest debt",
+                    body: "Now focus extra payments on the rest of your non‑mortgage debt.",
+                    tag: "Less interest paid means more future cash for goals."
+                };
+            }
+
+            if (state.hasRequired) {
+                return {
+                    title: "Save for required near‑term expenses",
+                    body: "Put your next dollar in a safe bucket for necessary costs in the next few years.",
+                    tag: "Think car replacement, certifications, or known medical work."
+                };
+            }
+
+            if (state.retRate < 15) {
+                return {
+                    title: "Raise retirement savings toward 15%",
+                    body: "Add to retirement accounts until your total savings rate reaches about 15% of gross income.",
+                    tag: "This is a commonly suggested target for an on‑time retirement."
+                };
+            }
+
+            if (state.hsaEligible && state.hsaRemaining > 0) {
+                return {
+                    title: "Max out your HSA",
+                    body: "Direct your next dollars into the HSA until you hit this year’s limit.",
+                    tag: "HSAs can be extremely tax‑efficient for health and retirement."
+                };
+            }
+
+            if (state.kidsCollege) {
+                return {
+                    title: "Fund education goals",
+                    body: "Contribute to a 529 or other account according to how much you plan to cover.",
+                    tag: "Being intentional beats vague promises you cannot track."
+                };
+            }
+
+            if (state.retireEarly) {
+                return {
+                    title: "Invest for earlier freedom",
+                    body: "Use extra dollars for long‑term investing beyond the basics to make work optional sooner.",
+                    tag: "You’re now in advanced territory—focus on consistent contributions."
+                };
+            }
+
+            return {
+                title: "Flexible: invest or enjoy",
+                body: "You have covered the main boxes of the flowchart. New dollars can reasonably go to more investing or intentional lifestyle upgrades.",
+                tag: "At this stage, values and preferences matter more than strict rules."
+            };
+        }
+
+        function renderStars(starsSet) {
+            const count = starsSet.size;
+            starsSummaryEl.innerHTML =
+                `You have earned <strong>${count}</strong> out of <strong>${starDefs.length}</strong> stars. Each one marks a solid personal‑finance milestone.`;
+            starsListEl.innerHTML = "";
+
+            starDefs.forEach(def => {
+                const filled = starsSet.has(def.id);
+                const card = document.createElement("div");
+                card.className = "star-card";
+                card.innerHTML = `
+            <div class="star-row">
+              <div class="star-icon ${filled ? "filled" : ""}">
+                ${filled ? "★" : "☆"}
+              </div>
+              <div>
+                <div class="star-title">${def.title}</div>
+                <div class="star-body">
+                  ${def.why[0]}
+                </div>
+              </div>
+            </div>
+            <div class="star-body">
+              ${def.why[1]}
+            </div>
+          `;
+                starsListEl.appendChild(card);
+            });
+        }
+
+        function renderNextDollar(state, fullEfTarget) {
+            const rec = computeNextDollar(state, fullEfTarget);
+            nextDollarBlockEl.innerHTML = `
+          <div class="next-headline">${rec.title}</div>
+          <div class="next-body">${rec.body}</div>
+          <div class="next-tag">
+            <span>Why this step:</span>
+            <span>${rec.tag}</span>
+          </div>
+        `;
+        }
+
+        function recalc() {
+            const state = getState();
+            const { stars, fullEfTarget } = computeStars(state);
+            renderStars(stars);
+            renderNextDollar(state, fullEfTarget);
+            localStorage.setItem("nextDollarStateV3", JSON.stringify(state));
+        }
+
+        prevBtn.addEventListener("click", () => {
+            if (currentStepIndex > 0) {
+                currentStepIndex--;
+                renderStep();
+            }
         });
-        recalc();
-      } catch (e) {
-        // ignore parse errors
-      }
-    }
+
+        nextBtn.addEventListener("click", () => {
+            if (currentStepIndex < steps.length - 1) {
+                currentStepIndex++;
+                renderStep();
+            } else {
+                recalc();
+            }
+        });
+
+        recalcBtn.addEventListener("click", recalc);
+
+        function restoreState() {
+            const saved = localStorage.getItem("nextDollarStateV3");
+            if (!saved) return;
+            try {
+                const state = JSON.parse(saved);
+                renderStep();
+
+                const numMap = ["income", "essentials", "efSmallTarget", "efBalance", "highDebt", "modDebt", "retRate", "hsaRemaining"];
+                numMap.forEach(k => {
+                    const el = document.getElementById(k);
+                    if (el && typeof state[k] === "number") el.value = state[k];
+                });
+
+                const boolMap = ["minCurrent", "hasMatch", "fullMatch", "hsaEligible", "hasRequired", "kidsCollege", "retireEarly"];
+                boolMap.forEach(k => {
+                    const el = document.getElementById(k);
+                    if (el && typeof state[k] === "boolean") el.value = state[k] ? "yes" : "no";
+                });
+
+                const { stars, fullEfTarget } = computeStars(state);
+                renderStars(stars);
+                renderNextDollar(state, fullEfTarget);
+            } catch { }
+        }
+
+        function init() {
+            renderStep();
+            restoreState();
+        }
+
+        init();
     </script>
 </body>
 </html>
